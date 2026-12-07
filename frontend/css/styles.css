@@ -1,0 +1,36 @@
+body {
+    margin: 0;
+}
+
+#bodyIndex {
+    display: flex;
+    flex-direction: column;
+    background-color: #fbebeb;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+p {
+    font-size: 12px;
+}
+
+.linhaProdutos {
+    display: flex;
+    flex-direction: row;
+    gap: 2.5%;
+    width: 85%;
+    padding: 0.5% 5%;
+}
+
+.produto img {
+    border-radius: 14px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: #f6eaa4;
+    width: 100%;
+    aspect-ratio: 1;
+}
