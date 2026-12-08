@@ -24,7 +24,7 @@ function criarNavegacaoAdmin(admin) {
 
   const boasVindas = document.createElement('p');
   boasVindas.className = 'boasVindasAdmin';
-  boasVindas.textContent = `Bem-vindo, ${admin.nome}`;
+  boasVindas.textContent = `Bem-vindo(a), ${admin.nome}`;
   barraNav.appendChild(boasVindas);
 
   const links = document.createElement('nav');
