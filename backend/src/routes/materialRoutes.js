@@ -7,11 +7,11 @@ import {
   excluirMaterial,
   inativarMaterial,
 } from '../controllers/materialController.js';
-import { authMiddleware } from '../middlewares/authMiddleware.js';
+// import { authMiddleware } from '../middlewares/authMiddleware.js';
 
 const router = Router();
 
-router.use(authMiddleware);
+// router.use(authMiddleware);
 
 router.get('/', listarMateriais);
 router.get('/:id', buscarMaterialPorId);
