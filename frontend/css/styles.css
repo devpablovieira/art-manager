@@ -53,3 +53,13 @@ button {
     border-color: #000000;
     padding: 5px 10px;
 }
+
+/*footer*/
+.footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px 50px;
+    height: fit-content;
+    background-color: #f6d7da;
+}
