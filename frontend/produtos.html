@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,31 +10,59 @@
 <body>
   <div class="containerTabela">
     <h1>Gestão de Produtos</h1>
-    
+
+    <form id="formProduto" class="formAdmin">
+      <h2 id="tituloForm">Novo produto</h2>
+
+      <label>Nome
+        <input name="nome" required maxlength="150">
+      </label>
+      <label>Tipo
+        <input name="tipo" maxlength="80" placeholder="ex: quadro, caneca">
+      </label>
+      <label>Descrição
+        <textarea name="descricao" rows="3"></textarea>
+      </label>
+
+      <fieldset>
+        <legend>Ficha técnica</legend>
+        <div id="itensFicha"></div>
+        <button type="button" id="addMaterial">+ Adicionar material</button>
+        <p id="avisoMateriais" hidden>Nenhum material cadastrado. Cadastre um material antes de criar produtos.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Imagens (até 5)</legend>
+        <div id="imagensAtuais"></div>
+        <input type="file" id="novasImagens" accept="image/jpeg,image/png,image/webp" multiple>
+      </fieldset>
+
+      <label><input type="checkbox" name="ativo" checked> Ativo (aparece na vitrine)</label>
+
+      <button type="submit">Salvar</button>
+      <button type="button" id="cancelar" hidden>Cancelar edição</button>
+    </form>
+
+    <p id="mensagem" hidden></p>
+
     <table class="tabela">
       <thead>
         <tr>
           <th>Id</th>
           <th>Nome</th>
-          <th>Descricao</th>
+          <th>Descrição</th>
           <th>Tipo</th>
-          <th>Ficha Tecnica</th>
+          <th>Ficha Técnica</th>
           <th>Imagens</th>
           <th>Status</th>
+          <th>Ações</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td>ex</td>
-          <td>desc</td>
-          <td>tipoex</td>
-          <td>ficha</td>
-          <td>img</td>
-          <td>bool</td>
-        </tr>
-      </tbody>
+      <tbody id="listaProdutos"></tbody>
     </table>
   </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/admin-produtos.js"></script>
 </body>
 </html>
