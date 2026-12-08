@@ -55,7 +55,7 @@
         <legend>Ficha técnica</legend>
         <div id="itensFicha"></div>
         <button type="button" id="addMaterial">Adicionar material</button>
-        <p id="avisoMateriais" hidden>Nenhum material cadastrado. Cadastre um material antes de criar produtos.</p>
+        <p id="avisoMateriais" hidden>Nenhum material cadastrado. Crie um material na ficha técnica para continuar.</p>
       </fieldset>
 
       <fieldset>
@@ -72,6 +72,37 @@
       <div class="botoesModal">
         <button type="button" id="cancelar" class="botaoSecundario">Cancelar</button>
         <button type="submit">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modalNovoMaterial" class="modalFigma modalFormulario" aria-labelledby="tituloNovoMaterial">
+    <div class="modalCabecalho">
+      <h2 id="tituloNovoMaterial">Novo material</h2>
+      <button type="button" id="fecharModalNovoMaterial" class="botaoFecharModal" aria-label="Fechar">×</button>
+    </div>
+
+    <p id="mensagemNovoMaterial" class="mensagemAdmin mensagemErro" role="alert" aria-live="polite" hidden></p>
+    <form id="formNovoMaterial" class="formAdmin">
+      <label for="nomeNovoMaterial">Nome
+        <input id="nomeNovoMaterial" name="nome" maxlength="150" required placeholder="Ex.: Tecido de algodão">
+      </label>
+      <label for="unidadeNovoMaterial">Unidade de medida
+        <input id="unidadeNovoMaterial" name="unidade_medida" maxlength="20" required placeholder="Ex.: m, un, g, ml">
+      </label>
+      <label for="quantidadeNovoMaterial">Quantidade em estoque
+        <input id="quantidadeNovoMaterial" name="quantidade" type="number" min="0" max="999999999.999" step="0.001" required value="0">
+      </label>
+      <label for="minimoNovoMaterial">Estoque mínimo
+        <input id="minimoNovoMaterial" name="estoque_minimo" type="number" min="0" max="999999999.999" step="0.001" required value="0">
+      </label>
+      <label class="campoAtivoMaterial">
+        <input name="ativo" type="checkbox" checked>
+        Material ativo
+      </label>
+      <div class="botoesModal">
+        <button type="button" id="cancelarNovoMaterial" class="botaoSecundario">Cancelar</button>
+        <button type="submit" id="confirmarNovoMaterial">Confirmar</button>
       </div>
     </form>
   </dialog>
