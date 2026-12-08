@@ -1,35 +1,67 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vendas</title>
-    <link rel="stylesheet" href="./css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Vendas | Artmanager</title>
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body hidden>
-  <div class="containerTabela">
-    <h1>Gestão de Vendas</h1>
-    
-    <table class="tabela">
-      <thead>
-        <tr>
-          <th>Id</th>
-          <th>Quantidade</th>
-          <th>Valor</th>
-          <th>Data</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td>qtd</td>
-          <td>val</td>
-          <td>xx/xx/xxxx</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <main class="containerTabela">
+    <div class="cabecalhoTabela">
+      <h1>Gestão de Vendas</h1>
+      <button type="button" id="novaVenda">Registrar venda</button>
+    </div>
+
+    <p id="mensagemVendas" class="mensagemAdmin" role="status" aria-live="polite" hidden></p>
+    <div class="tabelaResponsiva">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Produto</th>
+            <th scope="col">Quantidade</th>
+            <th scope="col">Valor total</th>
+            <th scope="col">Data</th>
+          </tr>
+        </thead>
+        <tbody id="listaVendas"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <dialog id="modalVenda" class="modalFigma modalFormulario" aria-labelledby="tituloVenda">
+    <div class="modalCabecalho">
+      <h2 id="tituloVenda">Registrar venda</h2>
+      <button type="button" id="fecharModalVenda" class="botaoFecharModal" aria-label="Fechar">×</button>
+    </div>
+
+    <p id="mensagemFormVenda" class="mensagemAdmin mensagemErro" role="alert" aria-live="polite" hidden></p>
+    <form id="formVenda" class="formAdmin">
+      <label for="produtoVenda">Produto
+        <select id="produtoVenda" name="produto_id" required>
+          <option value="">Selecione um produto</option>
+        </select>
+      </label>
+      <label for="quantidadeVenda">Quantidade
+        <input id="quantidadeVenda" name="quantidade" type="number" min="1" max="2147483647" step="1" required value="1">
+      </label>
+      <label for="valorVenda">Valor total (R$)
+        <input id="valorVenda" name="valor" type="number" min="0" max="9999999999.99" step="0.01" required>
+      </label>
+      <label for="dataVenda">Data e hora
+        <input id="dataVenda" name="data" type="datetime-local" required>
+      </label>
+      <div class="botoesModal">
+        <button type="button" id="cancelarVenda" class="botaoSecundario">Cancelar</button>
+        <button type="submit" id="confirmarVenda">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="./js/api.js"></script>
   <script src="./js/admin-auth.js"></script>
+  <script src="./js/modal.js"></script>
+  <script src="./js/admin-vendas.js"></script>
 </body>
 </html>

@@ -1,5 +1,13 @@
 import pool from '../config/db.js';
 
+function dinheiroValido(valor) {
+  if ((typeof valor !== 'number' && typeof valor !== 'string') || String(valor).trim() === '') {
+    return false;
+  }
+  const texto = String(valor).trim();
+  return /^\d{1,10}(\.\d{1,2})?$/.test(texto) && Number.isFinite(Number(texto));
+}
+
 export async function listarVendas(req, res) {
   const { rows } = await pool.query(
     `SELECT
@@ -18,26 +26,33 @@ export async function listarVendas(req, res) {
 }
 
 export async function registrarVenda(req, res) {
+  const corpo = req.body || {};
   const {
     produto_id,
     quantidade,
     valor,
     data,
     permitir_saldo_negativo = false,
-  } = req.body;
+  } = corpo;
 
   const prodId = Number(produto_id);
   const qtdVendida = Number(quantidade);
   const valorVenda = Number(valor);
 
-  if (!Number.isInteger(prodId) || prodId <= 0) {
+  if (!Number.isSafeInteger(prodId) || prodId <= 0 || prodId > 2147483647) {
     return res.status(400).json({ error: 'Produto inválido.' });
   }
-  if (!Number.isInteger(qtdVendida) || qtdVendida <= 0) {
+  if (!Number.isSafeInteger(qtdVendida) || qtdVendida <= 0 || qtdVendida > 2147483647) {
     return res.status(400).json({ error: 'A quantidade vendida deve ser um inteiro maior que zero.' });
   }
-  if (Number.isNaN(valorVenda) || valorVenda < 0) {
-    return res.status(400).json({ error: 'O valor da venda deve ser maior ou igual a zero.' });
+  if (!dinheiroValido(valor)) {
+    return res.status(400).json({ error: 'O valor da venda deve ser não negativo e ter até 2 casas decimais.' });
+  }
+  if (permitir_saldo_negativo !== true && permitir_saldo_negativo !== false) {
+    return res.status(400).json({ error: 'A opção de saldo negativo deve ser verdadeira ou falsa.' });
+  }
+  if (data !== undefined && (typeof data !== 'string' || !data.trim() || !Number.isFinite(Date.parse(data)))) {
+    return res.status(400).json({ error: 'Informe uma data e hora válidas para a venda.' });
   }
 
   const client = await pool.connect();
