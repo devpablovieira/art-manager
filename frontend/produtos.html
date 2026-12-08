@@ -1,32 +1,60 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produtos</title>
-    <link rel="stylesheet" href="./css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Produtos | Artmanager</title>
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body hidden>
-  <div class="containerTabela">
-    <h1>Gestão de Produtos</h1>
+  <main class="containerTabela">
+    <div class="cabecalhoTabela">
+      <h1>Gestão de Produtos</h1>
+      <button type="button" id="novoProduto">Cadastrar produto</button>
+    </div>
 
-    <form id="formProduto" class="formAdmin">
+    <p id="mensagem" class="mensagemAdmin" role="status" aria-live="polite" hidden></p>
+    <div class="tabelaResponsiva">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Nome</th>
+            <th scope="col">Descrição</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Ficha técnica</th>
+            <th scope="col">Imagens</th>
+            <th scope="col">Status</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="listaProdutos"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <dialog id="modalProduto" class="modalFigma modalFormulario" aria-labelledby="tituloForm">
+    <div class="modalCabecalho">
       <h2 id="tituloForm">Novo produto</h2>
+      <button type="button" id="fecharModalProduto" class="botaoFecharModal" aria-label="Fechar">×</button>
+    </div>
 
-      <label>Nome
-        <input name="nome" required maxlength="150">
+    <p id="mensagemForm" class="mensagemAdmin mensagemErro" role="alert" aria-live="polite" hidden></p>
+    <form id="formProduto" class="formAdmin">
+      <label for="nomeProduto">Nome
+        <input id="nomeProduto" name="nome" required maxlength="150">
       </label>
-      <label>Tipo
-        <input name="tipo" maxlength="80" placeholder="ex: quadro, caneca">
+      <label for="tipoProduto">Tipo
+        <input id="tipoProduto" name="tipo" maxlength="80" placeholder="Ex.: quadro, caneca">
       </label>
-      <label>Descrição
-        <textarea name="descricao" rows="3"></textarea>
+      <label for="descricaoProduto">Descrição
+        <textarea id="descricaoProduto" name="descricao" rows="3"></textarea>
       </label>
 
       <fieldset>
         <legend>Ficha técnica</legend>
         <div id="itensFicha"></div>
-        <button type="button" id="addMaterial">+ Adicionar material</button>
+        <button type="button" id="addMaterial">Adicionar material</button>
         <p id="avisoMateriais" hidden>Nenhum material cadastrado. Cadastre um material antes de criar produtos.</p>
       </fieldset>
 
@@ -36,33 +64,21 @@
         <input type="file" id="novasImagens" accept="image/jpeg,image/png,image/webp" multiple>
       </fieldset>
 
-      <label><input type="checkbox" name="ativo" checked> Ativo (aparece na vitrine)</label>
+      <label class="campoAtivoMaterial">
+        <input type="checkbox" name="ativo" checked>
+        Ativo na vitrine
+      </label>
 
-      <button type="submit">Salvar</button>
-      <button type="button" id="cancelar" hidden>Cancelar edição</button>
+      <div class="botoesModal">
+        <button type="button" id="cancelar" class="botaoSecundario">Cancelar</button>
+        <button type="submit">Confirmar</button>
+      </div>
     </form>
-
-    <p id="mensagem" hidden></p>
-
-    <table class="tabela">
-      <thead>
-        <tr>
-          <th>Id</th>
-          <th>Nome</th>
-          <th>Descrição</th>
-          <th>Tipo</th>
-          <th>Ficha Técnica</th>
-          <th>Imagens</th>
-          <th>Status</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody id="listaProdutos"></tbody>
-    </table>
-  </div>
+  </dialog>
 
   <script src="./js/api.js"></script>
   <script src="./js/admin-auth.js"></script>
+  <script src="./js/modal.js"></script>
   <script src="./js/admin-produtos.js"></script>
 </body>
 </html>

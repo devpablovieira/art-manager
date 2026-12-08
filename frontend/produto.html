@@ -1,22 +1,36 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produto | Artmanager</title>
-    <link rel="stylesheet" href="./css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto | Artmanager</title>
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-    <div id="bodyIndex">
-        <a href="./index.html">← Voltar</a>
-        <h1 id="produtoNome"></h1>
-        <div id="produtoImagens"></div>
-        <p id="produtoDescricao"></p>
-        <a id="botaoWhatsapp" target="_blank" rel="noopener" hidden>Entrar em contato pelo WhatsApp</a>
-        <p id="mensagemProduto" hidden></p>
-    </div>
+  <header class="navbar navbarPublic">
+    <a class="marcaSite" href="/">Artmanager</a>
+    <a class="botaoPill" href="/login.html">Login</a>
+  </header>
 
-    <script src="./js/api.js"></script>
-    <script src="./js/produto.js"></script>
+  <main id="bodyIndex" class="paginaDetalhe">
+    <a class="linkVoltar" href="/">← Voltar à vitrine</a>
+    <section class="cartaoProdutoDetalhe">
+      <div id="produtoImagens" class="galeriaDetalhe"></div>
+      <div class="informacoesProduto">
+        <h1 id="produtoNome"></h1>
+        <p id="produtoDescricao"></p>
+        <a id="botaoWhatsapp" class="botaoContato" target="_blank" rel="noopener" hidden>Entrar em contato</a>
+        <p id="mensagemProduto" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Obrigado por visitar o site!</p>
+    <span class="footerInstagram"><span class="iconeInstagram" aria-hidden="true">◎</span>@instagram</span>
+  </footer>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/produto.js"></script>
 </body>
 </html>

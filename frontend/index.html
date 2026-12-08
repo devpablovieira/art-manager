@@ -1,22 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artmanager</title>
-    <link rel="stylesheet" href="./css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artmanager | Vitrine</title>
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-   <div id="bodyIndex">
-        <h1>Nossos Produtos</h1>
-        <p>Clique no seu produto de interesse para <br>obter mais detalhes e entrar em contato</p>
+  <header class="navbar navbarPublic">
+    <a class="marcaSite" href="/">Artmanager</a>
+    <a class="botaoPill" href="/login.html">Login</a>
+  </header>
 
-        <div id="listaProdutos"></div>
-        <p id="mensagemVitrine" hidden></p>
-        <a href="./login.html">Acesso da administradora</a>
-    </div>
+  <main id="bodyIndex" class="paginaVitrine">
+    <section class="apresentacaoVitrine">
+      <h1>Nossos Produtos</h1>
+      <p>Clique no produto de seu interesse para<br>ver detalhes e entrar em contato.</p>
+    </section>
 
-<script src="./js/api.js"></script>
-<script src="./js/vitrine.js"></script>
+    <div id="listaProdutos"></div>
+    <p id="mensagemVitrine" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <footer class="footer">
+    <p>Obrigado por visitar o site!</p>
+    <span class="footerInstagram"><span class="iconeInstagram" aria-hidden="true">◎</span>@instagram</span>
+  </footer>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/vitrine.js"></script>
 </body>
 </html>

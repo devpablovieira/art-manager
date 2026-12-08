@@ -1,6 +1,6 @@
 # ArtManager
 
-Sistema local para gestão de materiais e produtos artesanais, com ficha técnica, vitrine pública e contato por WhatsApp. O sistema não processa pagamentos nem gerencia entregas.
+Sistema para gestão de materiais e produtos artesanais, com ficha técnica, vitrine pública e contato por WhatsApp.
 
 ## Executar localmente
 
