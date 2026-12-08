@@ -18,12 +18,10 @@ async function carregarVitrine() {
       linha.className = 'linhaProdutos';
 
       produtos.slice(i, i + 5).forEach((p) => {
-        const card = document.createElement('div');
+        const card = document.createElement('a');
         card.className = 'produto';
-        card.style.cursor = 'pointer';
-        card.addEventListener('click', () => {
-          window.location.href = `./produto.html?id=${p.id}`;
-        });
+        card.href = `./produto.html?id=${encodeURIComponent(p.id)}`;
+        card.setAttribute('aria-label', `Ver detalhes de ${p.nome}`);
 
         const img = document.createElement('img');
         img.src = urlImagem(p.imagens?.[0]);

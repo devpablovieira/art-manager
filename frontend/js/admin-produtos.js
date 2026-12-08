@@ -1,4 +1,7 @@
 const form = document.getElementById('formProduto');
+const modalProduto = document.getElementById('modalProduto');
+const btnNovoProduto = document.getElementById('novoProduto');
+const btnFecharModal = document.getElementById('fecharModalProduto');
 const tituloForm = document.getElementById('tituloForm');
 const itensFicha = document.getElementById('itensFicha');
 const btnAddMaterial = document.getElementById('addMaterial');
@@ -7,6 +10,7 @@ const imagensAtuais = document.getElementById('imagensAtuais');
 const inputImagens = document.getElementById('novasImagens');
 const btnCancelar = document.getElementById('cancelar');
 const mensagem = document.getElementById('mensagem');
+const mensagemForm = document.getElementById('mensagemForm');
 const lista = document.getElementById('listaProdutos');
 
 let materiais = [];
@@ -14,9 +18,10 @@ let editandoId = null;
 let imagensMantidas = [];
 
 function mostrar(texto, erro = false) {
-  mensagem.textContent = texto;
-  mensagem.style.color = erro ? 'crimson' : 'green';
-  mensagem.hidden = false;
+  const destino = modalProduto.open ? mensagemForm : mensagem;
+  destino.textContent = texto;
+  destino.classList.toggle('mensagemErro', erro);
+  destino.hidden = false;
 }
 
 async function carregarMateriais() {
@@ -113,7 +118,8 @@ function resetarForm() {
   if (materiais.length > 0) adicionarLinhaFicha();
   renderImagensAtuais();
   tituloForm.textContent = 'Novo produto';
-  btnCancelar.hidden = true;
+  mensagemForm.hidden = true;
+  mensagemForm.textContent = '';
 }
 
 function iniciarEdicao(p) {
@@ -131,8 +137,9 @@ function iniciarEdicao(p) {
   inputImagens.value = '';
 
   tituloForm.textContent = `Editando: ${p.nome}`;
-  btnCancelar.hidden = false;
-  form.scrollIntoView({ behavior: 'smooth' });
+  mensagemForm.hidden = true;
+  modalProduto.showModal();
+  form.nome.focus();
 }
 
 form.addEventListener('submit', async (e) => {
@@ -163,9 +170,10 @@ form.addEventListener('submit', async (e) => {
     const corpo = await res.json().catch(() => ({}));
     if (!res.ok) return mostrar(corpo.error || 'Erro ao salvar o produto.', true);
 
-    mostrar(editandoId ? 'Produto atualizado!' : 'Produto cadastrado!');
-    resetarForm();
-    carregarProdutos();
+    const atualizado = editandoId !== null;
+    modalProduto.close();
+    mostrar(atualizado ? 'Produto atualizado!' : 'Produto cadastrado!');
+    await carregarProdutos();
   } catch (err) {
     console.error(err);
     mostrar('Não foi possível conectar ao servidor.', true);
@@ -173,35 +181,81 @@ form.addEventListener('submit', async (e) => {
 });
 
 btnAddMaterial.addEventListener('click', () => adicionarLinhaFicha());
-btnCancelar.addEventListener('click', resetarForm);
+btnNovoProduto.addEventListener('click', () => {
+  mensagem.hidden = true;
+  resetarForm();
+  modalProduto.showModal();
+  form.nome.focus();
+});
+btnFecharModal.addEventListener('click', () => modalProduto.close());
+btnCancelar.addEventListener('click', () => modalProduto.close());
+modalProduto.addEventListener('close', resetarForm);
 
+async function inativar(p, pedirConfirmacao = true) {
+  if (pedirConfirmacao) {
+    const confirmado = await confirmarModal({
+      titulo: 'Aviso!',
+      mensagem: `Deseja inativar o produto "${p.nome}"?`,
+      confirmar: 'Confirmar',
+      cancelar: 'Cancelar',
+    });
+    if (!confirmado) return;
+  }
 
-async function inativar(p) {
-  const res = await apiFetch(`/api/produtos/${p.id}/inativar`, { method: 'PATCH' });
-  if (!res.ok) return mostrar('Erro ao inativar o produto.', true);
-  mostrar(`"${p.nome}" foi inativado.`);
-  carregarProdutos();
+  try {
+    const res = await apiFetch(`/api/produtos/${p.id}/inativar`, { method: 'PATCH' });
+    const corpo = await res.json().catch(() => ({}));
+    if (!res.ok) return mostrar(corpo.error || 'Erro ao inativar o produto.', true);
+    mostrar(`"${p.nome}" foi inativado.`);
+    await carregarProdutos();
+  } catch {
+    mostrar('Não foi possível conectar ao servidor.', true);
+  }
 }
 
 async function reativar(p) {
-  const res = await apiFetch(`/api/produtos/${p.id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ativo: true }),
-  });
-  if (!res.ok) return mostrar('Erro ao reativar o produto.', true);
-  mostrar(`"${p.nome}" foi reativado.`);
-  carregarProdutos();
+  try {
+    const res = await apiFetch(`/api/produtos/${p.id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ativo: true }),
+    });
+    const corpo = await res.json().catch(() => ({}));
+    if (!res.ok) return mostrar(corpo.error || 'Erro ao reativar o produto.', true);
+    mostrar(`"${p.nome}" foi reativado.`);
+    await carregarProdutos();
+  } catch {
+    mostrar('Não foi possível conectar ao servidor.', true);
+  }
 }
 
 async function excluir(p) {
-  if (!confirm(`Excluir "${p.nome}"?`)) return;
+  const confirmado = await confirmarModal({
+    titulo: 'Aviso!',
+    mensagem: `Deseja excluir o produto "${p.nome}"?`,
+    confirmar: 'Excluir',
+    cancelar: 'Cancelar',
+  });
+  if (!confirmado) return;
 
-  const res = await apiFetch(`/api/produtos/${p.id}`, { method: 'DELETE' });
-  const corpo = await res.json().catch(() => ({}));
+  let res;
+  let corpo;
+  try {
+    res = await apiFetch(`/api/produtos/${p.id}`, { method: 'DELETE' });
+    corpo = await res.json().catch(() => ({}));
+  } catch {
+    mostrar('Não foi possível conectar ao servidor.', true);
+    return;
+  }
 
   if (res.status === 409 && corpo.code === 'PRODUTO_COM_VENDAS') {
-    if (confirm(corpo.error)) await inativar(p);
+    const inativarConfirmado = await confirmarModal({
+      titulo: 'Aviso!',
+      mensagem: corpo.error,
+      confirmar: 'Inativar',
+      cancelar: 'Cancelar',
+    });
+    if (inativarConfirmado) await inativar(p, false);
     return;
   }
   if (!res.ok) return mostrar(corpo.error || 'Erro ao excluir.', true);
@@ -239,6 +293,7 @@ function criarLinha(p) {
   if (!imgs.childElementCount) imgs.textContent = '-';
 
   const acoes = document.createElement('div');
+  acoes.className = 'acoesTabelaProduto';
   const botao = (texto, fn) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -270,6 +325,16 @@ async function carregarProdutos() {
     const res = await apiFetch('/api/produtos');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const produtos = await res.json();
+    if (produtos.length === 0) {
+      const linha = document.createElement('tr');
+      const vazio = document.createElement('td');
+      vazio.colSpan = 8;
+      vazio.className = 'tabelaVazia';
+      vazio.textContent = 'Nenhum produto cadastrado.';
+      linha.appendChild(vazio);
+      lista.replaceChildren(linha);
+      return;
+    }
     lista.replaceChildren(...produtos.map(criarLinha));
   } catch (err) {
     console.error(err);

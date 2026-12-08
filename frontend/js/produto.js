@@ -12,7 +12,7 @@ async function carregarProduto() {
     document.getElementById('produtoDescricao').textContent = p.descricao || '';
 
     const galeria = document.getElementById('produtoImagens');
-    const imagens = p.imagens.length ? p.imagens : [null];
+    const imagens = Array.isArray(p.imagens) && p.imagens.length > 0 ? p.imagens : [null];
     imagens.forEach((src) => {
       const img = document.createElement('img');
       img.src = urlImagem(src);
