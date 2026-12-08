@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import pool from '../config/db.js';
 
 export async function login(req, res) {
-  const { usuario, senha } = req.body;
+  const { usuario, senha } = req.body || {};
 
   if (!usuario || !senha) {
     return res.status(400).json({ error: 'Informe usuário e senha.' });

@@ -7,12 +7,12 @@ import {
   excluirProduto,
   inativarProduto,
 } from '../controllers/produtoController.js';
-// import { authMiddleware } from '../middlewares/authMiddleware.js';
+import { authMiddleware } from '../middlewares/authMiddleware.js';
 import { upload } from '../config/upload.js';
 
 const router = Router();
 
-// router.use(authMiddleware);
+router.use(authMiddleware);
 
 router.get('/', listarProdutos);
 router.get('/:id', buscarProdutoPorId);

@@ -1,7 +1,11 @@
 /*index*/
 body {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: Arial, sans-serif;
+}
+
+body[hidden] {
+    display: none;
 }
 
 #bodyIndex {
@@ -52,6 +56,96 @@ button {
     border-radius: 20px;
     border-color: #000000;
     padding: 5px 10px;
+}
+
+.navbarAdmin {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+.marcaAdmin {
+    color: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.linksAdmin,
+.sessaoAdmin {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.linksAdmin a {
+    color: inherit;
+}
+
+.sessaoAdmin {
+    margin-left: auto;
+}
+
+.paginaLogin {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: #fdf0f0;
+}
+
+.cartaoLogin {
+    width: min(100%, 380px);
+    padding: 32px;
+    box-sizing: border-box;
+    border: 1px solid #f1d5d8;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 36px #5b273012;
+}
+
+.marcaLogin {
+    color: #713d46;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cartaoLogin h1 {
+    margin-top: 28px;
+}
+
+.cartaoLogin > p {
+    color: #5d5556;
+    font-size: 14px;
+}
+
+.formLogin {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.formLogin input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #cdbfc1;
+    border-radius: 8px;
+}
+
+.formLogin button {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border: 0;
+    cursor: pointer;
+}
+
+.mensagemLogin {
+    color: #a51d35;
+    font-size: 14px;
 }
 
 /*footer*/
