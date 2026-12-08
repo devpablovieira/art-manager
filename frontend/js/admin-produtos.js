@@ -6,6 +6,10 @@ const tituloForm = document.getElementById('tituloForm');
 const itensFicha = document.getElementById('itensFicha');
 const btnAddMaterial = document.getElementById('addMaterial');
 const avisoMateriais = document.getElementById('avisoMateriais');
+const modalNovoMaterial = document.getElementById('modalNovoMaterial');
+const formNovoMaterial = document.getElementById('formNovoMaterial');
+const mensagemNovoMaterial = document.getElementById('mensagemNovoMaterial');
+const confirmarNovoMaterial = document.getElementById('confirmarNovoMaterial');
 const imagensAtuais = document.getElementById('imagensAtuais');
 const inputImagens = document.getElementById('novasImagens');
 const btnCancelar = document.getElementById('cancelar');
@@ -16,6 +20,7 @@ const lista = document.getElementById('listaProdutos');
 let materiais = [];
 let editandoId = null;
 let imagensMantidas = [];
+let seletorMaterialDestino = null;
 
 function mostrar(texto, erro = false) {
   const destino = modalProduto.open ? mensagemForm : mensagem;
@@ -35,8 +40,105 @@ async function carregarMateriais() {
     materiais = [];
   }
   avisoMateriais.hidden = materiais.length > 0;
-  btnAddMaterial.disabled = materiais.length === 0;
 }
+
+function preencherMateriais(select) {
+  const selecionado = select.value;
+  select.replaceChildren(new Option('Selecione o material', ''));
+  materiais.forEach((material) => {
+    const sufixo = material.ativo === false ? ' - inativo' : '';
+    select.add(new Option(`${material.nome} (${material.unidade_medida})${sufixo}`, material.id));
+  });
+  select.value = selecionado;
+}
+
+function abrirCadastroMaterial(select) {
+  seletorMaterialDestino = select;
+  formNovoMaterial.reset();
+  formNovoMaterial.elements.quantidade.value = '0';
+  formNovoMaterial.elements.estoque_minimo.value = '0';
+  formNovoMaterial.elements.ativo.checked = true;
+  mensagemNovoMaterial.hidden = true;
+  mensagemNovoMaterial.textContent = '';
+  modalNovoMaterial.showModal();
+  formNovoMaterial.elements.nome.focus();
+}
+
+function chaveNomeMaterial(nome) {
+  return nome.trim().toLocaleLowerCase('pt-BR');
+}
+
+function selecionarMaterial(select, material) {
+  select.value = String(material.id);
+}
+
+formNovoMaterial.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  mensagemNovoMaterial.hidden = true;
+
+  const nome = formNovoMaterial.elements.nome.value.trim();
+  const unidade = formNovoMaterial.elements.unidade_medida.value.trim();
+  if (!nome || !unidade || !formNovoMaterial.reportValidity()) return;
+
+  confirmarNovoMaterial.disabled = true;
+  try {
+    const respostaLista = await apiFetch('/api/materiais');
+    const materiaisAtuais = await respostaLista.json().catch(() => []);
+    if (!respostaLista.ok || !Array.isArray(materiaisAtuais)) {
+      throw new Error('Não foi possível conferir os materiais cadastrados.');
+    }
+    materiais = materiaisAtuais;
+    avisoMateriais.hidden = materiais.length > 0;
+    itensFicha.querySelectorAll('.linhaFicha select').forEach(preencherMateriais);
+
+    const existente = materiais.find(
+      (material) => chaveNomeMaterial(material.nome) === chaveNomeMaterial(nome)
+    );
+    if (existente) {
+      if (existente.ativo) {
+        selecionarMaterial(seletorMaterialDestino, existente);
+        modalNovoMaterial.close();
+        mostrar('Esse material já estava cadastrado e foi selecionado na ficha técnica.');
+      } else {
+        mensagemNovoMaterial.textContent = 'Esse material já existe, mas está inativo. Reative-o em Materiais para usá-lo.';
+        mensagemNovoMaterial.hidden = false;
+      }
+      return;
+    }
+
+    const dados = {
+      nome,
+      unidade_medida: unidade,
+      quantidade: formNovoMaterial.elements.quantidade.value,
+      estoque_minimo: formNovoMaterial.elements.estoque_minimo.value,
+      ativo: formNovoMaterial.elements.ativo.checked,
+    };
+    const resposta = await apiFetch('/api/materiais', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados),
+    });
+    const corpo = await resposta.json().catch(() => ({}));
+    if (!resposta.ok) {
+      mensagemNovoMaterial.textContent = corpo.error || 'Não foi possível cadastrar o material.';
+      mensagemNovoMaterial.hidden = false;
+      return;
+    }
+
+    materiais.push(corpo);
+    itensFicha.querySelectorAll('.linhaFicha select').forEach(preencherMateriais);
+    avisoMateriais.hidden = materiais.length > 0;
+    selecionarMaterial(seletorMaterialDestino, corpo);
+    modalNovoMaterial.close();
+    mostrar('Material cadastrado e selecionado na ficha técnica.');
+  } catch (erro) {
+    console.error(erro);
+    mensagemNovoMaterial.textContent = erro.message || 'Não foi possível conectar ao servidor.';
+    mensagemNovoMaterial.hidden = false;
+  } finally {
+    confirmarNovoMaterial.disabled = false;
+  }
+});
 
 function adicionarLinhaFicha(item = {}) {
   const linha = document.createElement('div');
@@ -44,11 +146,7 @@ function adicionarLinhaFicha(item = {}) {
 
   const select = document.createElement('select');
   select.required = true;
-  select.appendChild(new Option('Selecione o material', ''));
-  materiais.forEach((m) => {
-    const sufixo = m.ativo === false ? ' - inativo' : '';
-    select.appendChild(new Option(`${m.nome} (${m.unidade_medida})${sufixo}`, m.id));
-  });
+  preencherMateriais(select);
   if (item.material_id) select.value = String(item.material_id);
 
   const qtd = document.createElement('input');
@@ -59,12 +157,18 @@ function adicionarLinhaFicha(item = {}) {
   qtd.placeholder = 'Qtd. por unidade';
   if (item.quantidade_por_unidade) qtd.value = item.quantidade_por_unidade;
 
+  const novoMaterial = document.createElement('button');
+  novoMaterial.type = 'button';
+  novoMaterial.className = 'botaoSecundario';
+  novoMaterial.textContent = 'Criar material';
+  novoMaterial.addEventListener('click', () => abrirCadastroMaterial(select));
+
   const remover = document.createElement('button');
   remover.type = 'button';
   remover.textContent = 'Remover';
   remover.addEventListener('click', () => linha.remove());
 
-  linha.append(select, qtd, remover);
+  linha.append(select, qtd, novoMaterial, remover);
   itensFicha.appendChild(linha);
 }
 
@@ -115,7 +219,7 @@ function resetarForm() {
   imagensMantidas = [];
   form.reset();
   itensFicha.replaceChildren();
-  if (materiais.length > 0) adicionarLinhaFicha();
+  adicionarLinhaFicha();
   renderImagensAtuais();
   tituloForm.textContent = 'Novo produto';
   mensagemForm.hidden = true;
@@ -190,6 +294,11 @@ btnNovoProduto.addEventListener('click', () => {
 btnFecharModal.addEventListener('click', () => modalProduto.close());
 btnCancelar.addEventListener('click', () => modalProduto.close());
 modalProduto.addEventListener('close', resetarForm);
+document.getElementById('fecharModalNovoMaterial').addEventListener('click', () => modalNovoMaterial.close());
+document.getElementById('cancelarNovoMaterial').addEventListener('click', () => modalNovoMaterial.close());
+modalNovoMaterial.addEventListener('close', () => {
+  seletorMaterialDestino = null;
+});
 
 async function inativar(p, pedirConfirmacao = true) {
   if (pedirConfirmacao) {

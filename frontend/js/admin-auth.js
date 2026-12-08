@@ -2,8 +2,8 @@ function criarNavegacaoAdmin(admin) {
   const cabecalho = document.createElement('header');
   cabecalho.className = 'navbarAdmin';
 
-  const barraTopo = document.createElement('div');
-  barraTopo.className = 'navbar adminBarraTopo';
+  const barra = document.createElement('div');
+  barra.className = 'navbar adminBarraUnica';
 
   const marca = document.createElement('a');
   marca.className = 'marcaSite';
@@ -11,21 +11,16 @@ function criarNavegacaoAdmin(admin) {
   marca.textContent = 'Artmanager';
 
   const sair = document.createElement('button');
+  sair.className = 'sessaoAdmin';
   sair.type = 'button';
   sair.textContent = 'Sair';
   sair.addEventListener('click', () => {
     localStorage.removeItem('token');
     window.location.replace('/login.html');
   });
-  barraTopo.append(marca, sair);
-
-  const barraNav = document.createElement('div');
-  barraNav.className = 'navbarSecundaria adminBarraNav';
-
   const boasVindas = document.createElement('p');
   boasVindas.className = 'boasVindasAdmin';
   boasVindas.textContent = `Bem-vindo(a), ${admin.nome}`;
-  barraNav.appendChild(boasVindas);
 
   const links = document.createElement('nav');
   links.className = 'linksAdmin';
@@ -39,9 +34,9 @@ function criarNavegacaoAdmin(admin) {
     link.textContent = texto;
     links.appendChild(link);
   });
-  barraNav.appendChild(links);
 
-  cabecalho.append(barraTopo, barraNav);
+  barra.append(marca, boasVindas, links, sair);
+  cabecalho.appendChild(barra);
   document.body.prepend(cabecalho);
 }
 
