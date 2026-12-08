@@ -468,6 +468,7 @@ textarea:focus-visible {
 .modalFigma p {
     margin: 0 0 18px;
     font-size: 13px;
+    white-space: pre-line;
 }
 
 .botoesModal {
