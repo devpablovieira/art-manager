@@ -8,43 +8,15 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,700;&display=swap">
 </head>
 <body>
-    <div id="bodyIndex">
+   <div id="bodyIndex">
         <h1>Nossos Produtos</h1>
         <p>Clique no seu produto de interesse para <br>obter mais detalhes e entrar em contato</p>
-        <div class="linhaProdutos">
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-        </div>
-        <div class="linhaProdutos">
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-            <div class="produto">
-                <img src="/frontend/assets/imagemDefault.png">
-            </div>
-        </div>
+
+        <div id="listaProdutos"></div>
+        <p id="mensagemVitrine" hidden></p>
     </div>
+
+<script src="./js/api.js"></script>
+<script src="./js/vitrine.js"></script>
 </body>
 </html>
