@@ -1,3 +1,4 @@
+/*index*/
 body {
     margin: 0;
 }
@@ -33,4 +34,21 @@ p {
     border-color: #f6eaa4;
     width: 100%;
     aspect-ratio: 1;
+}
+
+/*navbar*/
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px 50px;
+    height: fit-content;
+    background-color: #f6d7da;
+}
+
+button {
+    background-color: #ffc8d0;
+    border-radius: 20px;
+    border-color: #000000;
+    padding: 5px 10px;
 }
