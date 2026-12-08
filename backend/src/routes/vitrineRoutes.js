@@ -3,7 +3,7 @@ import { listarVitrine, detalheVitrine } from '../controllers/vitrineController.
 
 const router = Router();
 
-router.get('/produtos', listarVitrine);
-router.get('/produtos/:id', detalheVitrine);
+router.get('/', listarVitrine);
+router.get('/:id', detalheVitrine);
 
 export default router;
