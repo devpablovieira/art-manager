@@ -63,3 +63,34 @@ button {
     height: fit-content;
     background-color: #f6d7da;
 }
+
+/*tabelas*/
+.containerTabela {
+    display: flex;
+    flex-direction: column;
+    background-color: #fdf0f0;
+    padding: 20px 50px;
+    align-items: center;
+    justify-content: center;
+}
+
+.containerTabela h1 {
+    text-align: center;
+}
+
+.tabela {
+    width: 80%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    background-color: #f6d7da;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 1% 0;
+    text-align: center;
+}
+
+td {
+    border-top: 4px solid #fdf0f0;
+}
